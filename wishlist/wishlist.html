@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ============================================
+         META TAGS
+         Basic information about the page
+         ============================================ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Your wishlist at Toyland - Save your favorite toys for later!"
+    />
+    <title>My Wishlist - Toyland</title>
+
+    <!-- Link to our main stylesheet -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <script>
+      // Check if user is signed in
+      const signedIn = localStorage.getItem("toyapp_signedin") === "true";
+      const signedInUser = localStorage.getItem("toyapp_signedin_user");
+      const user = JSON.parse(localStorage.getItem("toyapp_user") || "{}");
+      if (!signedIn || !signedInUser || user.username !== signedInUser) {
+        document.write(
+          '<div style="max-width:400px;margin:60px auto;padding:32px;background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,0.07);text-align:center;"><h2>Sign In Required</h2><p>You must <a href="../signin/signin.html">sign in</a> to view your wishlist.</p></div>',
+        );
+        document.body.style.background = "#f8f9fa";
+        throw new Error("Not signed in");
+      }
+    </script>
+    <!-- ============================================
+         HEADER SECTION
+         Contains the logo, navigation menu, and 
+         cart/wishlist icons
+         ============================================ -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Logo -->
+          <a href="../index.html" class="logo">
+            <span class="logo-icon">&#127878;</span>
+            <span>Toyland</span>
+          </a>
+
+          <!-- Navigation Menu -->
+          <nav>
+            <ul class="nav-menu">
+              <li><a href="../index.html" class="nav-link">Home</a></li>
+              <li><a href="../shop/shop.html" class="nav-link">Shop</a></li>
+              <li>
+                <a href="../contact/contact.html" class="nav-link">Contact</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Cart and Wishlist Icons -->
+          <div class="nav-icons">
+            <a href="wishlist.html" class="nav-icon-btn" style="color: #ff6b6b">
+              &#10084;
+              <span class="badge wishlist-badge hidden">0</span>
+            </a>
+            <a href="../cart/cart.html" class="nav-icon-btn">
+              &#128722;
+              <span class="badge cart-badge hidden">0</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+              &#9776;
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================
+         PAGE HEADER
+         Title section for the wishlist page
+         ============================================ -->
+    <section class="page-header">
+      <div class="container">
+        <h1>My Wishlist</h1>
+        <p class="breadcrumb">
+          <a href="../index.html">Home</a> / <span>Wishlist</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================
+         WISHLIST SECTION
+         Shows saved items
+         ============================================ -->
+    <section class="wishlist-section">
+      <div class="container">
+        <!-- Wishlist count -->
+        <p id="wishlistCount" style="margin-bottom: 20px; color: #6c757d">
+          Your saved items
+        </p>
+
+        <!-- Wishlist Grid - Will be populated by JavaScript -->
+        <div class="products-grid" id="wishlistProducts">
+          <!-- Wishlist items will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+         Contains links, contact info, and copyright
+         ============================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- About Column -->
+          <div class="footer-column">
+            <div class="footer-logo"><span>&#127878;</span> Toyland</div>
+            <p class="footer-description">
+              Your favorite online toy store! We bring joy to children of all
+              ages with our carefully selected toys and games.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link">&#128101;</a>
+              <a href="#" class="social-link">&#128247;</a>
+              <a href="#" class="social-link">&#128038;</a>
+            </div>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../shop/shop.html">Shop All Toys</a></li>
+              <li><a href="../cart/cart.html">Shopping Cart</a></li>
+              <li><a href="wishlist.html">Wishlist</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Categories</h4>
+            <ul class="footer-links">
+              <li><a href="../shop/shop.html?age=0-2">Baby Toys</a></li>
+              <li><a href="../shop/shop.html?age=2-4">Toddler Toys</a></li>
+              <li><a href="../shop/shop.html?age=4-6">Preschool Toys</a></li>
+              <li><a href="../shop/shop.html?age=6-8">Kids Toys</a></li>
+              <li><a href="../shop/shop.html?age=8-12">Tweens Toys</a></li>
+            </ul>
+          </div>
+
+          <!-- Help Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Help</h4>
+            <ul class="footer-links">
+              <li><a href="../contact/contact.html">Contact Us</a></li>
+              <li><a href="../contact/contact.html#faq">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Toyland. All rights reserved. Made with &#10084; for
+            kids everywhere!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Link to our main JavaScript file and 
+         page-specific scripts
+         ============================================ -->
+    <script src="../js/main.js"></script>
+
+    <!-- Wishlist Page Specific JavaScript -->
+    <script>
+      /* ============================================
+           WISHLIST PAGE INITIALIZATION
+           This code runs when the wishlist page loads
+           ============================================ */
+
+      /**
+       * Initializes the wishlist page
+       * Loads and displays wishlist items
+       */
+      function initWishlistPage() {
+        displayWishlist();
+      }
+
+      /**
+       * Displays the wishlist contents
+       */
+      function displayWishlist() {
+        var wishlist = getWishlist();
+        var container = document.getElementById("wishlistProducts");
+        var countElement = document.getElementById("wishlistCount");
+
+        // Update count text
+        if (wishlist.length === 0) {
+          countElement.textContent = "No items saved yet";
+        } else if (wishlist.length === 1) {
+          countElement.textContent = "1 item saved";
+        } else {
+          countElement.textContent = wishlist.length + " items saved";
+        }
+
+        // If wishlist is empty, show empty state
+        if (wishlist.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state" style="grid-column: 1 / -1;">' +
+            '  <div class="empty-state-icon">&#9825;</div>' +
+            '  <h3 class="empty-state-title">Your wishlist is empty</h3>' +
+            '  <p class="empty-state-text">Start adding toys you love! Click the heart icon on any toy to save it for later.</p>' +
+            '  <a href="../shop/shop.html" class="btn btn-primary btn-lg">Browse Toys</a>' +
+            "</div>";
+          return;
+        }
+
+        // Build wishlist cards HTML
+        var html = "";
+        for (var i = 0; i < wishlist.length; i++) {
+          var item = wishlist[i];
+          html += createWishlistCard(item);
+        }
+
+        container.innerHTML = html;
+      }
+
+      /**
+       * Creates a wishlist card HTML
+       */
+      function createWishlistCard(item) {
+        var html =
+          '<div class="product-card" data-id="' +
+          item.id +
+          '">' +
+          '  <div class="product-image">' +
+          '    <a href="../product/product.html?id=' +
+          item.id +
+          '">' +
+          '      <img src="' +
+          item.image +
+          '" alt="' +
+          item.name +
+          '">' +
+          "    </a>" +
+          '    <span class="product-age-badge">' +
+          item.age +
+          " yrs</span>" +
+          '    <button class="product-wishlist-btn active" onclick="removeWishlistItem(' +
+          item.id +
+          ')">&#10084;</button>' +
+          "  </div>" +
+          '  <div class="product-info">' +
+          '    <h3 class="product-name">' +
+          '      <a href="../product/product.html?id=' +
+          item.id +
+          '">' +
+          item.name +
+          "</a>" +
+          "    </h3>" +
+          '    <div class="product-footer">' +
+          '      <span class="product-price">' +
+          formatPrice(item.price) +
+          "</span>" +
+          '      <button class="btn btn-cart btn-sm" onclick="moveToCart(' +
+          item.id +
+          ')">Add to Cart</button>' +
+          "    </div>" +
+          "  </div>" +
+          "</div>";
+
+        return html;
+      }
+
+      /**
+       * Removes an item from the wishlist
+       */
+      function removeWishlistItem(itemId) {
+        removeFromWishlist(itemId);
+        displayWishlist();
+      }
+
+      /**
+       * Moves an item from wishlist to cart
+       */
+      function moveToCart(itemId) {
+        // Add to cart
+        addToCart(itemId);
+
+        // Remove from wishlist
+        removeFromWishlist(itemId);
+
+        // Refresh the display
+        displayWishlist();
+      }
+
+      /**
+       * Clears all items from wishlist
+       */
+      function clearWishlist() {
+        localStorage.removeItem("toylandWishlist");
+        updateWishlistBadge();
+        displayWishlist();
+        showToast("Wishlist cleared", "success");
+      }
+
+      // Initialize the page when it loads
+      document.addEventListener("DOMContentLoaded", initWishlistPage);
+    </script>
+  </body>
+</html>

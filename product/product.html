@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ============================================
+         META TAGS
+         Basic information about the page
+         ============================================ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="View toy details at Toyland - Your favorite online toy store."
+    />
+    <title>Product Details - Toyland</title>
+
+    <!-- Link to our main stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================
+         HEADER SECTION
+         Contains the logo, navigation menu, and 
+         cart/wishlist icons
+         ============================================ -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Logo -->
+          <a href="../index.html" class="logo">
+            <span class="logo-icon">&#127878;</span>
+            <span>Toyland</span>
+          </a>
+
+          <!-- Navigation Menu -->
+          <nav>
+            <ul class="nav-menu">
+              <li><a href="../index.html" class="nav-link">Home</a></li>
+              <li><a href="../shop/shop.html" class="nav-link">Shop</a></li>
+              <li>
+                <a href="../contact/contact.html" class="nav-link">Contact</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Cart and Wishlist Icons -->
+          <div class="nav-icons">
+            <a href="../wishlist/wishlist.html" class="nav-icon-btn">
+              &#9825;
+              <span class="badge wishlist-badge hidden">0</span>
+            </a>
+            <a href="../cart/cart.html" class="nav-icon-btn">
+              &#128722;
+              <span class="badge cart-badge hidden">0</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+              &#9776;
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================
+         BREADCRUMB
+         Shows the navigation path
+         ============================================ -->
+    <section class="page-header" style="padding: 16px 0">
+      <div class="container">
+        <p class="breadcrumb" style="margin: 0">
+          <a href="../index.html">Home</a> /
+          <a href="../shop/shop.html">Shop</a> /
+          <span id="breadcrumbProduct">Product</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================
+         PRODUCT DETAIL SECTION
+         Shows the product image gallery and info
+         ============================================ -->
+    <section class="product-detail">
+      <div class="container">
+        <div class="product-detail-grid" id="productDetail">
+          <!-- Product content will be loaded here by JavaScript -->
+          <div class="empty-state">
+            <div class="empty-state-icon">&#128269;</div>
+            <h3 class="empty-state-title">Loading product...</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         RELATED PRODUCTS SECTION
+         Shows similar toys based on age group
+         ============================================ -->
+    <section class="products-section" style="background-color: #f8f9fa">
+      <div class="container">
+        <h2 class="section-title">You Might Also Like</h2>
+        <p class="section-subtitle">More toys in this age group</p>
+
+        <div class="products-grid" id="relatedProducts">
+          <!-- Related products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+         Contains links, contact info, and copyright
+         ============================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- About Column -->
+          <div class="footer-column">
+            <div class="footer-logo"><span>&#127878;</span> Toyland</div>
+            <p class="footer-description">
+              Your favorite online toy store! We bring joy to children of all
+              ages with our carefully selected toys and games.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link">&#128101;</a>
+              <a href="#" class="social-link">&#128247;</a>
+              <a href="#" class="social-link">&#128038;</a>
+            </div>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../shop/shop.html">Shop All Toys</a></li>
+              <li><a href="../cart/cart.html">Shopping Cart</a></li>
+              <li><a href="../wishlist/wishlist.html">Wishlist</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Categories</h4>
+            <ul class="footer-links">
+              <li><a href="../shop/shop.html?age=0-2">Baby Toys</a></li>
+              <li><a href="../shop/shop.html?age=2-4">Toddler Toys</a></li>
+              <li><a href="../shop/shop.html?age=4-6">Preschool Toys</a></li>
+              <li><a href="../shop/shop.html?age=6-8">Kids Toys</a></li>
+              <li><a href="../shop/shop.html?age=8-12">Tweens Toys</a></li>
+            </ul>
+          </div>
+
+          <!-- Help Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Help</h4>
+            <ul class="footer-links">
+              <li><a href="../contact/contact.html">Contact Us</a></li>
+              <li><a href="../contact/contact.html#faq">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Toyland. All rights reserved. Made with &#10084; for
+            kids everywhere!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Link to our main JavaScript file and 
+         page-specific scripts
+         ============================================ -->
+    <script src="../js/main.js"></script>
+
+    <!-- Product Page Specific JavaScript -->
+    <script>
+      /* ============================================
+           PRODUCT PAGE VARIABLES
+           Store the current product and quantity
+           ============================================ */
+      var currentProduct = null;
+      var selectedQuantity = 1;
+      var currentImageIndex = 0;
+
+      /* ============================================
+           PRODUCT PAGE INITIALIZATION
+           This code runs when the product page loads
+           ============================================ */
+
+      /**
+       * Initializes the product page
+       * Gets the product ID from URL and loads data
+       */
+      function initProductPage() {
+        // Get the product ID from the URL
+        var productId = getUrlParameter("id");
+
+        if (!productId) {
+          showProductError("No product selected");
+          return;
+        }
+
+        // Convert to number and find the product
+        productId = parseInt(productId);
+        currentProduct = findToyById(productId);
+
+        if (!currentProduct) {
+          showProductError("Product not found");
+          return;
+        }
+
+        // Display the product
+        displayProduct(currentProduct);
+        loadRelatedProducts(currentProduct);
+
+        // Update page title
+        document.title = currentProduct.name + " - Toyland";
+      }
+
+      /**
+       * Shows an error message if product not found
+       */
+      function showProductError(message) {
+        var container = document.getElementById("productDetail");
+        container.innerHTML =
+          '<div class="empty-state" style="grid-column: 1 / -1;">' +
+          '  <div class="empty-state-icon">&#128533;</div>' +
+          '  <h3 class="empty-state-title">' +
+          message +
+          "</h3>" +
+          "  <p class=\"empty-state-text\">The toy you're looking for doesn't exist.</p>" +
+          '  <a href="../shop/shop.html" class="btn btn-primary">Browse All Toys</a>' +
+          "</div>";
+      }
+
+      /**
+       * Displays the product details on the page
+       */
+      function displayProduct(product) {
+        var container = document.getElementById("productDetail");
+        var inWishlist = isInWishlist(product.id);
+        var wishlistBtnText = inWishlist
+          ? "&#10084; In Wishlist"
+          : "&#9825; Add to Wishlist";
+
+        // Build the thumbnail images HTML
+        var thumbnailsHtml = "";
+        for (var i = 0; i < product.images.length; i++) {
+          var activeClass = i === 0 ? "active" : "";
+          thumbnailsHtml +=
+            '<div class="thumbnail ' +
+            activeClass +
+            '" onclick="changeMainImage(' +
+            i +
+            ')">' +
+            '  <img src="' +
+            product.images[i] +
+            '" alt="' +
+            product.name +
+            " view " +
+            (i + 1) +
+            '">' +
+            "</div>";
+        }
+
+        // Build the full product HTML
+        var html =
+          "<!-- Product Gallery -->" +
+          '<div class="product-gallery">' +
+          '  <div class="main-image">' +
+          '    <img id="mainProductImage" src="' +
+          product.images[0] +
+          '" alt="' +
+          product.name +
+          '">' +
+          "  </div>" +
+          '  <div class="thumbnail-images">' +
+          thumbnailsHtml +
+          "</div>" +
+          "</div>" +
+          "" +
+          "<!-- Product Info -->" +
+          '<div class="product-detail-info">' +
+          '  <h1 class="product-detail-title">' +
+          product.name +
+          "</h1>" +
+          '  <p class="product-detail-price">' +
+          formatPrice(product.price) +
+          "</p>" +
+          '  <div class="product-detail-age">' +
+          "    <span>&#127880;</span>" +
+          "    <span>Ages " +
+          product.age +
+          " years</span>" +
+          "  </div>" +
+          '  <p class="product-detail-description">' +
+          product.description +
+          "</p>" +
+          "  " +
+          "  <!-- Quantity Selector -->" +
+          '  <div class="quantity-selector">' +
+          '    <span class="quantity-label">Quantity:</span>' +
+          '    <div class="quantity-controls">' +
+          '      <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>' +
+          '      <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10" onchange="updateQuantity()">' +
+          '      <button class="quantity-btn" onclick="changeQuantity(1)">+</button>' +
+          "    </div>" +
+          "  </div>" +
+          "  " +
+          "  <!-- Action Buttons -->" +
+          '  <div class="product-actions">' +
+          '    <button class="btn btn-cart btn-lg" onclick="addProductToCart()">' +
+          "      &#128722; Add to Cart" +
+          "    </button>" +
+          '    <button class="btn btn-wishlist btn-lg" id="wishlistBtn" onclick="toggleProductWishlist()">' +
+          "      " +
+          wishlistBtnText +
+          "    </button>" +
+          "  </div>" +
+          "  " +
+          "  <!-- Product Features -->" +
+          '  <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid #E9ECEF;">' +
+          '    <h3 style="margin-bottom: 12px;">Why You\'ll Love It</h3>' +
+          '    <ul style="color: #6C757D; line-height: 2;">' +
+          "      <li>&#10003; Safe, high-quality materials</li>" +
+          "      <li>&#10003; Age-appropriate design</li>" +
+          "      <li>&#10003; Encourages learning through play</li>" +
+          "      <li>&#10003; Free shipping on orders over $50</li>" +
+          "    </ul>" +
+          "  </div>" +
+          "</div>";
+
+        container.innerHTML = html;
+
+        // Update breadcrumb
+        document.getElementById("breadcrumbProduct").textContent = product.name;
+      }
+
+      /**
+       * Changes the main product image when a thumbnail is clicked
+       */
+      function changeMainImage(index) {
+        if (!currentProduct || !currentProduct.images[index]) return;
+
+        currentImageIndex = index;
+
+        // Update main image
+        var mainImage = document.getElementById("mainProductImage");
+        mainImage.src = currentProduct.images[index];
+
+        // Update thumbnail active state
+        var thumbnails = document.querySelectorAll(".thumbnail");
+        for (var i = 0; i < thumbnails.length; i++) {
+          thumbnails[i].classList.remove("active");
+        }
+        thumbnails[index].classList.add("active");
+      }
+
+      /**
+       * Changes the quantity by a given amount
+       */
+      function changeQuantity(amount) {
+        var input = document.getElementById("quantityInput");
+        var newValue = parseInt(input.value) + amount;
+
+        // Keep quantity between 1 and 10
+        if (newValue < 1) newValue = 1;
+        if (newValue > 10) newValue = 10;
+
+        input.value = newValue;
+        selectedQuantity = newValue;
+      }
+
+      /**
+       * Updates quantity when input changes directly
+       */
+      function updateQuantity() {
+        var input = document.getElementById("quantityInput");
+        var value = parseInt(input.value);
+
+        // Validate the value
+        if (isNaN(value) || value < 1) value = 1;
+        if (value > 10) value = 10;
+
+        input.value = value;
+        selectedQuantity = value;
+      }
+
+      /**
+       * Adds the current product to cart with selected quantity
+       */
+      function addProductToCart() {
+        if (!currentProduct) return;
+        addToCart(currentProduct.id, selectedQuantity);
+      }
+
+      /**
+       * Toggles the current product in/out of wishlist
+       */
+      function toggleProductWishlist() {
+        if (!currentProduct) return;
+
+        toggleWishlist(currentProduct.id);
+
+        // Update button text
+        var btn = document.getElementById("wishlistBtn");
+        if (isInWishlist(currentProduct.id)) {
+          btn.innerHTML = "&#10084; In Wishlist";
+        } else {
+          btn.innerHTML = "&#9825; Add to Wishlist";
+        }
+      }
+
+      /**
+       * Loads related products (same age group)
+       */
+      function loadRelatedProducts(product) {
+        var related = [];
+
+        // Find toys in the same age group, excluding current product
+        for (var i = 0; i < toyData.length; i++) {
+          if (toyData[i].age === product.age && toyData[i].id !== product.id) {
+            related.push(toyData[i]);
+          }
+        }
+
+        // Limit to 4 products
+        related = related.slice(0, 4);
+
+        // Render related products
+        renderProducts(related, "relatedProducts");
+      }
+
+      // Initialize the page when it loads
+      document.addEventListener("DOMContentLoaded", initProductPage);
+    </script>
+  </body>
+</html>

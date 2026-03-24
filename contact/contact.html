@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ============================================
+         META TAGS
+         Basic information about the page
+         ============================================ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact Toyland - We're here to help! Reach out with questions about orders, shipping, or anything else."
+    />
+    <title>Contact Us - Toyland</title>
+
+    <!-- Link to our main stylesheet -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================
+         HEADER SECTION
+         Contains the logo, navigation menu, and 
+         cart/wishlist icons
+         ============================================ -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Logo -->
+          <a href="../index.html" class="logo">
+            <span class="logo-icon">&#127878;</span>
+            <span>Toyland</span>
+          </a>
+
+          <!-- Navigation Menu -->
+          <nav>
+            <ul class="nav-menu">
+              <li><a href="../index.html" class="nav-link">Home</a></li>
+              <li><a href="../shop/shop.html" class="nav-link">Shop</a></li>
+              <li>
+                <a href="contact.html" class="nav-link active">Contact</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Cart and Wishlist Icons -->
+          <div class="nav-icons">
+            <a href="../wishlist/wishlist.html" class="nav-icon-btn">
+              &#9825;
+              <span class="badge wishlist-badge hidden">0</span>
+            </a>
+            <a href="../cart/cart.html" class="nav-icon-btn">
+              &#128722;
+              <span class="badge cart-badge hidden">0</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+              &#9776;
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================
+         PAGE HEADER
+         Title section for the contact page
+         ============================================ -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p class="breadcrumb">
+          <a href="../index.html">Home</a> / <span>Contact</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+         Contact form and info cards
+         ============================================ -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Contact Form -->
+          <div class="contact-form-container">
+            <h2 style="margin-bottom: 8px">Get in Touch</h2>
+            <p style="color: #6c757d; margin-bottom: 24px">
+              Have a question? We'd love to hear from you! Fill out the form
+              below and we'll get back to you as soon as possible.
+            </p>
+
+            <form
+              id="contactForm"
+              onsubmit="return handleContactSubmit(event);"
+            >
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="firstName">First Name *</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    id="firstName"
+                    placeholder="John"
+                    oninput="validateContactField(this, 'name')"
+                  />
+                  <p class="form-error">Please enter your first name</p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lastName">Last Name *</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    id="lastName"
+                    placeholder="Doe"
+                    oninput="validateContactField(this, 'name')"
+                  />
+                  <p class="form-error">Please enter your last name</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactEmail"
+                  >Email Address *</label
+                >
+                <input
+                  type="email"
+                  class="form-input"
+                  id="contactEmail"
+                  placeholder="john@example.com"
+                  oninput="validateContactField(this, 'email')"
+                />
+                <p class="form-error">
+                  Please enter a valid email address (must contain @)
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactPhone"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  class="form-input"
+                  id="contactPhone"
+                  placeholder="(555) 123-4567"
+                  oninput="validateContactField(this, 'phone')"
+                />
+                <p class="form-error">Please enter a valid phone number</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject *</label>
+                <select class="form-input" id="subject" style="cursor: pointer">
+                  <option value="">Select a topic...</option>
+                  <option value="order">Order Inquiry</option>
+                  <option value="shipping">Shipping Question</option>
+                  <option value="returns">Returns & Refunds</option>
+                  <option value="product">Product Question</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="form-error">Please select a subject</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Your Message *</label>
+                <textarea
+                  class="form-input"
+                  id="message"
+                  rows="5"
+                  placeholder="How can we help you today?"
+                  oninput="validateContactField(this, 'message')"
+                  style="resize: vertical"
+                ></textarea>
+                <p class="form-error">Please enter your message</p>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg"
+                style="width: 100%"
+              >
+                Send Message &#10148;
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Info Cards -->
+          <div class="contact-info">
+            <div class="contact-info-card">
+              <div
+                class="contact-info-icon"
+                style="background-color: #fff0f0; color: #ff6b6b"
+              >
+                &#128231;
+              </div>
+              <div>
+                <h4 style="margin-bottom: 4px">Email Us</h4>
+                <p style="color: #6c757d">hello@toyland.com</p>
+                <p style="color: #6c757d">support@toyland.com</p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div
+                class="contact-info-icon"
+                style="background-color: #e8f8f5; color: #4ecdc4"
+              >
+                &#128222;
+              </div>
+              <div>
+                <h4 style="margin-bottom: 4px">Call Us</h4>
+                <p style="color: #6c757d">1-800-TOYLAND</p>
+                <p style="color: #6c757d">Mon-Fri: 9am - 6pm EST</p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div
+                class="contact-info-icon"
+                style="background-color: #fff8e0; color: #ffe66d"
+              >
+                &#128205;
+              </div>
+              <div>
+                <h4 style="margin-bottom: 4px">Visit Us</h4>
+                <p style="color: #6c757d">123 Toy Street</p>
+                <p style="color: #6c757d">Funtown, FT 12345</p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div
+                class="contact-info-icon"
+                style="background-color: #f0e8ff; color: #a66cff"
+              >
+                &#128337;
+              </div>
+              <div>
+                <h4 style="margin-bottom: 4px">Response Time</h4>
+                <p style="color: #6c757d">We typically respond within</p>
+                <p style="color: #6c757d">24-48 business hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FAQ SECTION
+         Frequently asked questions accordion
+         ============================================ -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Find quick answers to common questions</p>
+
+        <div class="faq-list">
+          <!-- FAQ Item 1 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How long does shipping take?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Standard shipping typically takes 5-7 business days within the
+                continental US. Express shipping (2-3 business days) is
+                available for an additional fee. During peak seasons like
+                holidays, shipping times may be slightly longer. All orders
+                include tracking information so you can follow your package!
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What is your return policy?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                We offer a 30-day return policy on all unopened items in their
+                original packaging. If you're not satisfied with your purchase,
+                simply contact us and we'll provide a prepaid return label.
+                Refunds are processed within 5-7 business days after we receive
+                the returned item.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you ship internationally?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Yes! We ship to over 50 countries worldwide. International
+                shipping rates and delivery times vary by location. Customs
+                duties and taxes may apply depending on your country's import
+                regulations. Contact us for specific shipping quotes to your
+                location.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Are your toys safe for children?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Absolutely! Safety is our top priority. All our toys meet or
+                exceed US safety standards (ASTM F963) and are regularly tested
+                by independent laboratories. We use non-toxic, BPA-free
+                materials, and each product includes age recommendations to help
+                you choose appropriate toys for your child.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I track my order?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Yes! Once your order ships, you'll receive an email with a
+                tracking number and a link to track your package. You can also
+                log into your account on our website to view your order status
+                and tracking information at any time.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 6 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you offer gift wrapping?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Yes! We offer beautiful gift wrapping for just $4.99 per item.
+                You can select this option during checkout. We also include a
+                personalized gift message if you'd like. Perfect for birthdays,
+                holidays, or any special occasion!
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 7 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What payment methods do you accept?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                We accept all major credit cards (Visa, Mastercard, American
+                Express, Discover), PayPal, Apple Pay, and Google Pay. All
+                transactions are secured with SSL encryption to protect your
+                payment information.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 8 -->
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Is there free shipping?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Yes! We offer free standard shipping on all orders over $50
+                within the continental United States. Orders under $50 have a
+                flat shipping rate of $5.99. Keep an eye out for special
+                promotions where we offer free shipping on all orders!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+         Contains links, contact info, and copyright
+         ============================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- About Column -->
+          <div class="footer-column">
+            <div class="footer-logo"><span>&#127878;</span> Toyland</div>
+            <p class="footer-description">
+              Your favorite online toy store! We bring joy to children of all
+              ages with our carefully selected toys and games.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link">&#128101;</a>
+              <a href="#" class="social-link">&#128247;</a>
+              <a href="#" class="social-link">&#128038;</a>
+            </div>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../shop/shop.html">Shop All Toys</a></li>
+              <li><a href="../cart/cart.html">Shopping Cart</a></li>
+              <li><a href="../wishlist/wishlist.html">Wishlist</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Categories</h4>
+            <ul class="footer-links">
+              <li><a href="../shop/shop.html?age=0-2">Baby Toys</a></li>
+              <li><a href="../shop/shop.html?age=2-4">Toddler Toys</a></li>
+              <li><a href="../shop/shop.html?age=4-6">Preschool Toys</a></li>
+              <li><a href="../shop/shop.html?age=6-8">Kids Toys</a></li>
+              <li><a href="../shop/shop.html?age=8-12">Tweens Toys</a></li>
+            </ul>
+          </div>
+
+          <!-- Help Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Help</h4>
+            <ul class="footer-links">
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="contact.html#faq">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Toyland. All rights reserved. Made with &#10084; for
+            kids everywhere!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Link to our main JavaScript file and 
+         page-specific scripts
+         ============================================ -->
+    <script src="../js/main.js"></script>
+
+    <!-- Contact Page Specific JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

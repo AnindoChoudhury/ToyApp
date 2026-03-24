@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ============================================
+         META TAGS
+         Basic information about the page
+         ============================================ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Toyland - Your favorite online toy store for all ages. Find the perfect toy for every child!"
+    />
+    <title>Toyland - Fun Toys for Every Age!</title>
+
+    <!-- Link to our main stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================
+         HEADER SECTION
+         Contains the logo, navigation menu, and 
+         cart/wishlist icons
+         ============================================ -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Logo -->
+          <a href="index.html" class="logo">
+            <span class="logo-icon">&#127878;</span>
+            <span>Toyland</span>
+          </a>
+
+          <!-- Navigation Menu -->
+          <nav>
+            <ul class="nav-menu">
+              <li><a href="index.html" class="nav-link active">Home</a></li>
+              <li><a href="./shop/shop.html" class="nav-link">Shop</a></li>
+              <li>
+                <a href="./contact/contact.html" class="nav-link">Contact</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Cart and Wishlist Icons -->
+          <div class="nav-icons">
+            <a href="./wishlist/wishlist.html" class="nav-icon-btn">
+              &#9825;
+              <span class="badge wishlist-badge hidden">0</span>
+            </a>
+            <a href="./cart/cart.html" class="nav-icon-btn">
+              &#128722;
+              <span class="badge cart-badge hidden">0</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+              &#9776;
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+         Large banner with welcome message and 
+         call-to-action button
+         ============================================ -->
+    <section class="hero">
+      <!-- Decorative background shapes -->
+      <div class="hero-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <!-- Hero Text Content -->
+          <div class="hero-text">
+            <h1 class="hero-title">Where Fun Begins!</h1>
+            <p class="hero-subtitle">
+              Discover amazing toys for every age group. From cuddly stuffed
+              animals to exciting STEM kits, we have something special for every
+              child!
+            </p>
+            <a href="./shop/shop.html" class="btn btn-secondary btn-lg">
+              Shop Now &#10140;
+            </a>
+          </div>
+
+          <!-- Hero Image -->
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"
+              alt="Colorful toys"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         AGE CATEGORY SECTION
+         Quick links to filter toys by age group
+         ============================================ -->
+    <section class="age-categories">
+      <div class="container">
+        <h2 class="section-title">Shop by Age</h2>
+        <p class="section-subtitle">
+          Find the perfect toy for every stage of childhood
+        </p>
+
+        <div class="age-grid">
+          <!-- Baby Category -->
+          <a href="./shop/shop.html?age=0-2" class="age-card baby">
+            <div class="age-card-icon">&#128118;</div>
+            <h3 class="age-card-title">Baby</h3>
+            <p class="age-card-count">0-2 years</p>
+          </a>
+
+          <!-- Toddler Category -->
+          <a href="./shop/shop.html?age=2-4" class="age-card toddler">
+            <div class="age-card-icon">&#128103;</div>
+            <h3 class="age-card-title">Toddler</h3>
+            <p class="age-card-count">2-4 years</p>
+          </a>
+
+          <!-- Preschool Category -->
+          <a href="./shop/shop.html?age=4-6" class="age-card preschool">
+            <div class="age-card-icon">&#127912;</div>
+            <h3 class="age-card-title">Preschool</h3>
+            <p class="age-card-count">4-6 years</p>
+          </a>
+
+          <!-- Kids Category -->
+          <a href="./shop/shop.html?age=6-8" class="age-card kids">
+            <div class="age-card-icon">&#128640;</div>
+            <h3 class="age-card-title">Kids</h3>
+            <p class="age-card-count">6-8 years</p>
+          </a>
+
+          <!-- Tweens Category -->
+          <a href="./shop/shop.html?age=8-12" class="age-card tweens">
+            <div class="age-card-icon">&#129302;</div>
+            <h3 class="age-card-title">Tweens</h3>
+            <p class="age-card-count">8-12 years</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FILTERS SECTION
+         Age and price filters for quick filtering
+         ============================================ -->
+    <section class="filters-section">
+      <div class="container">
+        <div class="filters-container">
+          <!-- Age Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Age:</label>
+            <div class="filter-buttons" id="ageFilterButtons">
+              <button
+                class="filter-btn active"
+                data-age="all"
+                onclick="applyHomeFilters()"
+              >
+                All
+              </button>
+              <button
+                class="filter-btn"
+                data-age="0-2"
+                onclick="applyHomeFilters()"
+              >
+                0-2
+              </button>
+              <button
+                class="filter-btn"
+                data-age="2-4"
+                onclick="applyHomeFilters()"
+              >
+                2-4
+              </button>
+              <button
+                class="filter-btn"
+                data-age="4-6"
+                onclick="applyHomeFilters()"
+              >
+                4-6
+              </button>
+              <button
+                class="filter-btn"
+                data-age="6-8"
+                onclick="applyHomeFilters()"
+              >
+                6-8
+              </button>
+              <button
+                class="filter-btn"
+                data-age="8-12"
+                onclick="applyHomeFilters()"
+              >
+                8-12
+              </button>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Price:</label>
+            <select
+              class="filter-select"
+              id="priceFilter"
+              onchange="applyHomeFilters()"
+            >
+              <option value="all">All Prices</option>
+              <option value="0-20">Under $20</option>
+              <option value="20-40">$20 - $40</option>
+              <option value="40-60">$40 - $60</option>
+              <option value="60-100">$60+</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         TRENDING TOYS SECTION
+         Horizontal carousel showing popular toys
+         ============================================ -->
+    <section class="trending-section">
+      <div class="container">
+        <h2 class="section-title">Trending Toys</h2>
+        <p class="section-subtitle">
+          The most popular toys that kids are loving right now!
+        </p>
+
+        <div class="carousel-container">
+          <!-- Previous Button -->
+          <button class="carousel-btn prev" onclick="scrollCarousel('left')">
+            &#10094;
+          </button>
+
+          <!-- Carousel Track - Products will be inserted here by JavaScript -->
+          <div class="carousel" id="trendingCarousel">
+            <!-- Trending toys will be loaded here -->
+          </div>
+
+          <!-- Next Button -->
+          <button class="carousel-btn next" onclick="scrollCarousel('right')">
+            &#10095;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FEATURED PRODUCTS SECTION
+         Grid of filtered products
+         ============================================ -->
+    <section class="products-section">
+      <div class="container">
+        <h2 class="section-title">Featured Toys</h2>
+        <p class="section-subtitle">Explore our collection of amazing toys</p>
+
+        <!-- Products Grid - Will be populated by JavaScript -->
+        <div class="products-grid" id="featuredProducts">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+         Contains links, contact info, and copyright
+         ============================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- About Column -->
+          <div class="footer-column">
+            <div class="footer-logo"><span>&#127878;</span> Toyland</div>
+            <p class="footer-description">
+              Your favorite online toy store! We bring joy to children of all
+              ages with our carefully selected toys and games.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link">&#128101;</a>
+              <a href="#" class="social-link">&#128247;</a>
+              <a href="#" class="social-link">&#128038;</a>
+            </div>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="./shop/shop.html">Shop All Toys</a></li>
+              <li><a href="./cart/cart.html">Shopping Cart</a></li>
+              <li><a href="./wishlist/wishlist.html">Wishlist</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Categories</h4>
+            <ul class="footer-links">
+              <li><a href="./shop/shop.html?age=0-2">Baby Toys</a></li>
+              <li><a href="./shop/shop.html?age=2-4">Toddler Toys</a></li>
+              <li><a href="./shop/shop.html?age=4-6">Preschool Toys</a></li>
+              <li><a href="./shop/shop.html?age=6-8">Kids Toys</a></li>
+              <li><a href="./shop/shop.html?age=8-12">Tweens Toys</a></li>
+            </ul>
+          </div>
+
+          <!-- Help Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Help</h4>
+            <ul class="footer-links">
+              <li><a href="./contact/contact.html">Contact Us</a></li>
+              <li><a href="./contact/contact.html#faq">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Toyland. All rights reserved. Made with &#10084; for
+            kids everywhere!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Link to our main JavaScript file and 
+         page-specific scripts
+         ============================================ -->
+    <script src="js/main.js"></script>
+
+    <!-- Home Page Specific JavaScript -->
+    <script>
+      /* ============================================
+           HOME PAGE INITIALIZATION
+           This code runs when the home page loads
+           ============================================ */
+
+      /**
+       * Initializes the home page
+       * Loads trending toys and featured products
+       */
+      function initHomePage() {
+        loadTrendingToys();
+        loadFeaturedProducts();
+        setupAgeFilterButtons();
+      }
+
+      /**
+       * Loads trending toys into the carousel
+       */
+      function loadTrendingToys() {
+        var trendingToys = getTrendingToys();
+        var carousel = document.getElementById("trendingCarousel");
+
+        if (!carousel) return;
+
+        var html = "";
+        for (var i = 0; i < trendingToys.length; i++) {
+          html += createProductCard(trendingToys[i]);
+        }
+
+        carousel.innerHTML = html;
+      }
+
+      /**
+       * Loads featured products into the grid
+       */
+      function loadFeaturedProducts() {
+        renderProducts(toyData, "featuredProducts");
+      }
+
+      /**
+       * Sets up click handlers for age filter buttons
+       */
+      function setupAgeFilterButtons() {
+        var buttons = document.querySelectorAll(
+          "#ageFilterButtons .filter-btn",
+        );
+
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener("click", function () {
+            // Remove active class from all buttons
+            for (var j = 0; j < buttons.length; j++) {
+              buttons[j].classList.remove("active");
+            }
+            // Add active class to clicked button
+            this.classList.add("active");
+          });
+        }
+      }
+
+      /**
+       * Applies the selected filters to the product grid
+       */
+      function applyHomeFilters() {
+        // Get selected age filter
+        var activeAgeBtn = document.querySelector(
+          "#ageFilterButtons .filter-btn.active",
+        );
+        var selectedAge = activeAgeBtn
+          ? activeAgeBtn.getAttribute("data-age")
+          : "all";
+
+        // Get selected price filter
+        var priceSelect = document.getElementById("priceFilter");
+        var selectedPrice = priceSelect ? priceSelect.value : "all";
+
+        // Start with all toys
+        var filteredToys = toyData.slice();
+
+        // Apply age filter
+        if (selectedAge !== "all") {
+          filteredToys = filterByAge(filteredToys, selectedAge);
+        }
+
+        // Apply price filter
+        if (selectedPrice !== "all") {
+          var priceParts = selectedPrice.split("-");
+          var minPrice = parseFloat(priceParts[0]);
+          var maxPrice = priceParts[1] ? parseFloat(priceParts[1]) : null;
+          filteredToys = filterByPrice(filteredToys, minPrice, maxPrice);
+        }
+
+        // Render filtered products
+        renderProducts(filteredToys, "featuredProducts");
+      }
+
+      // Initialize the page when it loads
+      document.addEventListener("DOMContentLoaded", initHomePage);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ============================================
+         META TAGS
+         Basic information about the page
+         ============================================ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse our complete collection of toys for all ages at Toyland."
+    />
+    <title>Shop All Toys - Toyland</title>
+
+    <!-- Link to our main stylesheet -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================
+         HEADER SECTION
+         Contains the logo, navigation menu, and 
+         cart/wishlist icons
+         ============================================ -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <!-- Logo -->
+          <a href="index.html" class="logo">
+            <span class="logo-icon">&#127878;</span>
+            <span>Toyland</span>
+          </a>
+
+          <!-- Navigation Menu -->
+          <nav>
+            <ul class="nav-menu">
+              <li><a href="../index.html" class="nav-link">Home</a></li>
+              <li>
+                <a href="../shop/shop.html" class="nav-link active">Shop</a>
+              </li>
+              <li>
+                <a href="../contact/contact.html" class="nav-link">Contact</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Cart and Wishlist Icons -->
+          <div class="nav-icons">
+            <a href="../wishlist/wishlist.html" class="nav-icon-btn">
+              &#9825;
+              <span class="badge wishlist-badge hidden">0</span>
+            </a>
+            <a href="../cart/cart.html" class="nav-icon-btn">
+              &#128722;
+              <span class="badge cart-badge hidden">0</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+              &#9776;
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================
+         PAGE HEADER
+         Title section for the shop page
+         ============================================ -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Shop All Toys</h1>
+        <p class="breadcrumb">
+          <a href="../index.html">Home</a> / <span>Shop</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FILTERS SECTION
+         Search, age filter, price filter, and sorting
+         ============================================ -->
+    <section class="filters-section">
+      <div class="container">
+        <div class="filters-container">
+          <!-- Search Box -->
+          <div class="search-box">
+            <span class="search-icon">&#128269;</span>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="Search for toys..."
+              oninput="applyShopFilters()"
+            />
+          </div>
+
+          <!-- Age Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Age:</label>
+            <select
+              class="filter-select"
+              id="ageFilter"
+              onchange="applyShopFilters()"
+            >
+              <option value="all">All Ages</option>
+              <option value="0-2">0-2 years</option>
+              <option value="2-4">2-4 years</option>
+              <option value="4-6">4-6 years</option>
+              <option value="6-8">6-8 years</option>
+              <option value="8-12">8-12 years</option>
+            </select>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Price:</label>
+            <select
+              class="filter-select"
+              id="priceFilter"
+              onchange="applyShopFilters()"
+            >
+              <option value="all">All Prices</option>
+              <option value="0-20">Under $20</option>
+              <option value="20-40">$20 - $40</option>
+              <option value="40-60">$40 - $60</option>
+              <option value="60-100">$60+</option>
+            </select>
+          </div>
+
+          <!-- Sort Options -->
+          <div class="sort-group">
+            <label class="filter-label">Sort:</label>
+            <select
+              class="filter-select"
+              id="sortSelect"
+              onchange="applyShopFilters()"
+            >
+              <option value="default">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-az">Name: A to Z</option>
+              <option value="name-za">Name: Z to A</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         RESULTS INFO
+         Shows how many products are displayed
+         ============================================ -->
+    <section class="products-section">
+      <div class="container">
+        <!-- Results count -->
+        <p id="resultsCount" style="margin-bottom: 20px; color: #6c757d">
+          Showing all toys
+        </p>
+
+        <!-- Products Grid - Will be populated by JavaScript -->
+        <div class="products-grid" id="shopProducts">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+         Contains links, contact info, and copyright
+         ============================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- About Column -->
+          <div class="footer-column">
+            <div class="footer-logo"><span>&#127878;</span> Toyland</div>
+            <p class="footer-description">
+              Your favorite online toy store! We bring joy to children of all
+              ages with our carefully selected toys and games.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link">&#128101;</a>
+              <a href="#" class="social-link">&#128247;</a>
+              <a href="#" class="social-link">&#128038;</a>
+            </div>
+          </div>
+
+          <!-- Quick Links Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../shop/shop.html">Shop All Toys</a></li>
+              <li><a href="../cart/cart.html">Shopping Cart</a></li>
+              <li><a href="../wishlist/wishlist.html">Wishlist</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Categories</h4>
+            <ul class="footer-links">
+              <li><a href="../shop/shop.html?age=0-2">Baby Toys</a></li>
+              <li><a href="../shop/shop.html?age=2-4">Toddler Toys</a></li>
+              <li><a href="../shop/shop.html?age=4-6">Preschool Toys</a></li>
+              <li><a href="../shop/shop.html?age=6-8">Kids Toys</a></li>
+              <li><a href="../shop/shop.html?age=8-12">Tweens Toys</a></li>
+            </ul>
+          </div>
+
+          <!-- Help Column -->
+          <div class="footer-column">
+            <h4 class="footer-title">Help</h4>
+            <ul class="footer-links">
+              <li><a href="../contact/contact.html">Contact Us</a></li>
+              <li><a href="../contact/contact.html#faq">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Toyland. All rights reserved. Made with &#10084; for
+            kids everywhere!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Link to our main JavaScript file and 
+         page-specific scripts
+         ============================================ -->
+    <script src="../js/main.js"></script>
+
+    <!-- Shop Page Specific JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
